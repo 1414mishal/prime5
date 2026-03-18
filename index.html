@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Prime Dental | Dr. Rashmitha Rathnakar Raj | Mangalore</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FDFBFA;
+    --warm-white: #FFFFFF;
+    --mauve: #80695C; 
+    --burgundy: #660033;
+    --dark-mauve: #5e4d44;
+    --mid-gray: #7a7a7a;
+    --light-gray: #E0DBD5;
+    --section-bg: #F8F4F1;
+    --whatsapp: #25d366;
+  }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--mauve);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── LOADING SCREEN ─── */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--mauve);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10000;
+    transition: opacity 0.8s ease, visibility 0.8s;
+  }
+  #loader h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 10vw, 64px);
+    color: var(--cream);
+    letter-spacing: 15px;
+    font-weight: 300;
+    animation: pulse 2s infinite alternate;
+  }
+  @keyframes pulse {
+    from { opacity: 0.4; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  /* ─── CUSTOM CURSOR (Hidden on mobile) ─── */
+  @media (min-width: 1025px) {
+    .cursor { width: 10px; height: 10px; background: var(--burgundy); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
+    .cursor-ring { width: 36px; height: 36px; border: 1px solid var(--mauve); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform 0.18s ease-out; opacity: 0.6; }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(255,255,255,0.98);
+    padding: 10px 60px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  }
+  .nav-logo img { height: 80px; transition: 0.4s; }
+  nav.scrolled .nav-logo img { height: 60px; }
+  
+  .nav-links { display: flex; gap: 30px; align-items: center; }
+  .nav-links a {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--mauve); text-decoration: none;
+  }
+  .nav-cta { background: var(--burgundy) !important; color: white !important; padding: 12px 20px; border-radius: 2px; }
+
+  .menu-toggle { display: none; font-size: 24px; cursor: pointer; color: var(--mauve); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh; min-height: 600px;
+    position: relative; display: flex; align-items: center;
+    overflow: hidden; background: var(--mauve);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(rgba(128, 105, 92, 0.8), rgba(102, 0, 51, 0.3)), url('https://ik.imagekit.io/bg67m7hde/primef6.webp');
+    background-size: cover; background-position: center;
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 60px; max-width: 900px; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .hero-eyebrow-line { width: 40px; height: 2px; background: var(--burgundy); }
+  .hero-eyebrow-text { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); }
+  
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 84px);
+    line-height: 1.1; color: var(--cream); margin-bottom: 25px; font-weight: 300;
+  }
+  .hero-title em { font-style: italic; color: #f5e1da; }
+  .hero-sub { font-size: clamp(16px, 2vw, 19px); color: rgba(255,255,255,0.9); max-width: 600px; margin-bottom: 40px; line-height: 1.6; }
+
+  .hero-stats {
+    position: absolute; right: 60px; bottom: 60px;
+    display: flex; flex-direction: column; gap: 30px; z-index: 2;
+  }
+  .stat { text-align: right; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 5vw, 48px); color: var(--cream); line-height: 1; }
+  .stat-num span { color: var(--burgundy); }
+  .stat-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 100px 60px; }
+  .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .section-label-line { width: 30px; height: 2px; background: var(--burgundy); }
+  .section-label-text { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mauve); font-weight: 700; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 5vw, 54px); font-weight: 300; line-height: 1.2; color: var(--mauve); }
+  .section-title em { font-style: italic; color: var(--burgundy); }
+
+  /* ─── ABOUT ─── */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; background: var(--warm-white); }
+  .about-visual { position: relative; height: 500px; width: 100%; }
+  .about-img-main { position: absolute; right: 0; top: 0; width: 90%; height: 90%; border-radius: 4px; overflow: hidden; box-shadow: 20px 20px 0 var(--mauve); }
+  .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+  .about-img-accent { position: absolute; left: 0; bottom: 20px; width: 45%; padding: 20px; background: var(--burgundy); color: var(--cream); text-align: center; }
+  .about-desc { font-size: clamp(16px, 1.8vw, 18px); line-height: 1.8; color: var(--mid-gray); margin: 25px 0; }
+
+  /* ─── SERVICES GRID (9 BOXES) ─── */
+  .services { background: var(--mauve); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
+  .service-card { background: rgba(255,255,255,0.05); padding: 40px 30px; border: 1px solid rgba(255,255,255,0.1); transition: 0.4s; }
+  .service-card:hover { background: var(--burgundy); transform: translateY(-5px); }
+  .service-icon { font-size: 28px; color: var(--cream); margin-bottom: 20px; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--cream); margin-bottom: 12px; }
+  .service-desc { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.7); }
+
+  /* ─── GALLERY & 360 ─── */
+  .listings { background: var(--section-bg); }
+  .listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 60px; }
+  .property-card { height: 350px; overflow: hidden; border-radius: 4px; }
+  .property-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+  .property-card:hover img { transform: scale(1.05); }
+
+  .v-tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+  .v-tour-item { height: 400px; border-radius: 4px; overflow: hidden; background: #000; }
+  .v-tour-item iframe { width: 100%; height: 100%; border: 0; }
+
+  /* ─── TEAM ─── */
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; background: white; }
+  .team-member-row { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--light-gray); align-items: center; }
+  .team-member-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--mauve); flex-shrink: 0; }
+  .team-member-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--mauve); }
+  .team-member-info p { font-size: 10px; letter-spacing: 1px; color: var(--burgundy); font-weight: 700; text-transform: uppercase; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+  .testimonial-card { background: var(--section-bg); padding: 40px; border-left: 4px solid var(--burgundy); }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; line-height: 1.6; margin-bottom: 20px; }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--mauve); color: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+  .info-item { display: flex; gap: 20px; margin-bottom: 30px; }
+  .info-icon { width: 50px; height: 50px; border: 1px solid white; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  
+  .form-group { margin-bottom: 20px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 15px; color: white; outline: none; font-family: inherit;
+  }
+  .form-submit {
+    width: 100%; background: var(--burgundy); color: white; border: none; padding: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  }
+
+  footer { background: #4d3f37; padding: 60px 20px; text-align: center; color: white; }
+  .footer-logo { height: 80px; margin-bottom: 30px; }
+
+  .wa-float {
+    position: fixed; bottom: 25px; right: 25px; background: var(--whatsapp);
+    color: white; width: 55px; height: 55px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; z-index: 999;
+  }
+
+  /* ─── MOBILE OPTIMIZATIONS ─── */
+  @media (max-width: 1024px) {
+    nav { padding: 15px 25px; }
+    nav.scrolled { padding: 10px 25px; }
+    .nav-links { 
+        position: fixed; top: 0; right: -100%; width: 80%; height: 100vh; 
+        background: var(--cream); flex-direction: column; justify-content: center; 
+        transition: 0.4s; box-shadow: -10px 0 30px rgba(0,0,0,0.1); z-index: 1001;
+    }
+    .nav-links.active { right: 0; }
+    .menu-toggle { display: block; z-index: 1002; }
+    
+    section { padding: 60px 25px; }
+    .hero-content { padding: 0 25px; }
+    .hero-stats { position: static; flex-direction: row; justify-content: space-between; margin-top: 30px; padding: 0 25px; }
+    .stat { text-align: left; }
+    
+    .about, .services-grid, .listings-grid, .v-tour-grid, .why, .testimonials-grid, .contact-grid { 
+        grid-template-columns: 1fr; gap: 40px; 
+    }
+    .about-visual { height: 400px; }
+    .why div:last-child { padding: 40px 20px !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loader"><h1>PRIME</h1></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<a href="https://wa.me/919945298336" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo"><img src="https://ik.imagekit.io/bg67m7hde/unnamed-removebg-preview.png" alt="Prime Dental"></a>
+  <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">Expertise</a>
+    <a href="#services">Specialities</a>
+    <a href="#gallery">Clinic</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta">Appointment</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">DR. RASHMITHA RATHNAKAR RAJ</span>
+    </div>
+    <h1 class="hero-title">International <em>Standards.</em><br>Personalized Care.</h1>
+    <p class="hero-sub">Specialist in Smile Rehab, Veneers, Implants, and Aesthetics. Bridging the gap by bringing Tufts Boston international quality dental care to Mangalore.</p>
+    <a href="#contact" class="form-submit" style="text-decoration:none; display:inline-block; width:auto; padding: 15px 35px;">Consult the Expert</a>
+    
+    <div class="hero-stats">
+        <div class="stat">
+            <div class="stat-num" data-target="8">0<span>+</span></div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="1000">0<span>+</span></div>
+          <div class="stat-label">Happy Patients</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="7">0<span></span></div>
+          <div class="stat-label">Specialities</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-main"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=800"></div>
+    <div class="about-img-accent">
+      <div style="font-family:'Cormorant Garamond'; font-size:32px;">Tufts</div>
+      <div style="font-size:9px; letter-spacing:1px; text-transform:uppercase;">Boston Standards</div>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span class="section-label-text">The Prime Standard</span>
+    </div>
+    <h2 class="section-title">Bridging the Gap in <em>Oral Excellence</em></h2>
+    <p class="about-desc">With specialized training from <strong>Tufts Dental (Boston)</strong>, Dr. Rashmitha Rathnakar Raj brings a world-class clinical perspective to Mangalore. At Prime, our goal is to bridge the gap between local dentistry and international quality care, utilizing advanced tech to prioritize your health.</p>
+    <div class="info-item">
+        <div class="info-icon"><i class="fas fa-globe-americas"></i></div>
+        <div style="color:var(--mid-gray); font-size: 14px;">Implementing Tufts Boston protocols for sterilization and surgical precision.</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-header reveal" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;"><div class="section-label-line"></div><span class="section-label-text">9 Clinical Specialities</span></div>
+    <h2 class="section-title" style="color:var(--cream);">Precision <em>Aesthetic Solutions</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <i class="fas fa-vr-cardboard service-icon"></i>
+      <h3 class="service-name">Digital Outlook</h3>
+      <p class="service-desc">3D visualisation of your teeth using state-of-the-art intraoral scanners and advanced radio imaging.</p>
+    </div>
+    <div class="service-card reveal">
+      <i class="fas fa-tooth service-icon"></i>
+      <h3 class="service-name">Hollywood Smile</h3>
+      <p class="service-desc">Personalized cosmetic smile design, designing, and makeovers, using premium ceramics and composite veneers harmonizing your natural aesthetics.</p>
+    </div>
+    <div class="service-card reveal">
+      <i class="fas fa-microscope service-icon"></i>
+      <h3 class="service-name">Microscopic Endodontics</h3>
+      <p class="service-desc">In-house single visit root canal specialists using microscopic loops for precise and hassle-free accurate treatment.</p>
+    </div>
+    <div class="service-card reveal">
+      <i class="fas fa-hand-holding-heart service-icon"></i>
+      <h3 class="service-name">Digital Implants</h3>
+      <p class="service-desc">Restoring missing teeth with digitally guided single and full mouth, dental implant placements, including full arch placements with the help of CBCT as well as intraoral scans. Restoring functionally balanced.</p>
+    </div>
+    <div class="service-card reveal">
+      <i class="fas fa-align-center service-icon"></i>
+      <h3 class="service-name">Orthodontics</h3>
+      <p class="service-desc">Alignment of crooked and malaligned teeth with Invisalign and invisible braces as well as conventional orthodontics.</p>
+    </div>
+    <div class="service-card reveal">
+      <i class="fas fa-user-md service-icon"></i>
+      <h3 class="service-name">Expert Surgical Care</h3>
+      <p class="service-desc">Procedures which includes impacted 3rd molar extractions, cyst enucleations and apicectomies, flap surgery, receding gum line corrections.</p>
+    </div>
+    <div class="service-card reveal">
+      <i class="fas fa-bolt service-icon"></i>
+      <h3 class="service-name">Single Day Ceramics</h3>
+      <p class="service-desc">Immediate results with single day, Dental ceramics and CAD mill zirconia crowns, which are delivered to you within 24 hours to respect your busy schedule. And insured zirconia crown deliveries with warranties.</p>
+    </div>
+    <div class="service-card reveal">
+      <i class="fas fa-child service-icon"></i>
+      <h3 class="service-name">Preventive & Paediatric</h3>
+      <p class="service-desc">Pediatric, restorative and preventive care with specialized dentists (periodontists).</p>
+    </div>
+    <div class="service-card reveal">
+      <i class="fas fa-wand-magic-sparkles service-icon"></i>
+      <h3 class="service-name">Aesthetic Craft</h3>
+      <p class="service-desc">Because your smile should never be an insecurity, we combine dental aesthetics expertise with a comprehensive approach with advanced smile designing softwares “veneers, laminates and full mouth rehabilitation”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="listings" id="gallery">
+  <div class="section-label reveal"><div class="section-label-line"></div><span class="section-label-text">The Environment</span></div>
+  <h2 class="section-title reveal" style="margin-bottom:40px;">State-of-the-Art <em>Clinic</em></h2>
+  <div class="listings-grid">
+    <div class="property-card reveal"><img src="https://ik.imagekit.io/bg67m7hde/primef1.webp"></div>
+    <div class="property-card reveal"><img src="https://ik.imagekit.io/bg67m7hde/primef2.webp"></div>
+    <div class="property-card reveal"><img src="https://ik.imagekit.io/bg67m7hde/primef3.webp"></div>
+    <div class="property-card reveal"><img src="https://ik.imagekit.io/bg67m7hde/primef4.webp"></div>
+    <div class="property-card reveal"><img src="https://ik.imagekit.io/bg67m7hde/primef5.webp"></div>
+    <div class="property-card reveal"><img src="https://ik.imagekit.io/bg67m7hde/primef6.webp"></div>
+  </div>
+
+  <div class="section-label reveal"><div class="section-label-line"></div><span class="section-label-text">Virtual Tour</span></div>
+  <h2 class="section-title reveal" style="margin-bottom:30px;">Explore Our <em>360° View</em></h2>
+  <div class="v-tour-grid reveal">
+    <div class="v-tour-item"><iframe src="https://momento360.com/e/u/6af34151b35d45e593fa02506126521a?utm_campaign=embed&utm_source=other&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true&vr=0&hide-fullscreen=1"></iframe></div>
+    <div class="v-tour-item"><iframe src="https://momento360.com/e/u/578f75d2e85b460cb891bc82b8a34d7e?utm_campaign=embed&utm_source=other&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true&vr=0&hide-fullscreen=1"></iframe></div>
+    <div class="v-tour-item"><iframe src="https://momento360.com/e/u/aa5f2deece40446991548bb090e8746e?utm_campaign=embed&utm_source=other&heading=0&pitch=0&field-of-view=75&size=medium&display-plan=true&vr=0&hide-fullscreen=1"></iframe></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="reveal">
+    <div class="section-label"><div class="section-label-line"></div><span class="section-label-text">Our Team</span></div>
+    <h2 class="section-title">Multi-Specialist <em>Approach</em></h2>
+    <div style="margin-top:30px;">
+        <div class="team-member-row"><img src="https://ik.imagekit.io/bg67m7hde/r1.jpeg" class="team-member-img"><div class="team-member-info"><h4>Dr. Arjun Mehta</h4><p>Cosmetic Surgeon</p></div></div>
+        <div class="team-member-row"><img src="https://ik.imagekit.io/bg67m7hde/9553f8f5-592d-4b40-834c-414c60769232.jpg" class="team-member-img"><div class="team-member-info"><h4>Dr. Sarah D'Souza</h4><p>Pediatric Dentist</p></div></div>
+        <div class="team-member-row"><img src="https://ik.imagekit.io/bg67m7hde/r3.jpeg" class="team-member-img"><div class="team-member-info"><h4>Dr. Vikram Khanna</h4><p>Orthodontist</p></div></div>
+        <div class="team-member-row"><img src="https://ik.imagekit.io/bg67m7hde/r4.jpeg" class="team-member-img"><div class="team-member-info"><h4>Dr. Anjali Rao</h4><p>Periodontist</p></div></div>
+        <div class="team-member-row"><img src="https://ik.imagekit.io/bg67m7hde/r5.jpeg" class="team-member-img"><div class="team-member-info"><h4>Dr. Rohan Shetty</h4><p>Oral Surgeon</p></div></div>
+    </div>
+  </div>
+  <div class="reveal" style="background:var(--mauve); padding:50px; color:var(--cream); border-radius:4px;">
+    <h3 class="section-title" style="color:var(--cream); margin-bottom:25px; font-size:28px;">The Art & Science</h3>
+    <p style="font-size:16px; line-height:1.8; font-style:italic; opacity:0.9;">"Dentistry today is far beyond traditional extractions. It is a precise blend of medical science, digital technology, and artistic craft. At Prime Dental & Aesthetic, we believe in preserving your natural structure through minimally invasive techniques while utilizing 3D digital workflows to ensure your results are perfectly tailored to your facial symmetry."</p>
+    <div style="margin-top:40px; height:250px; border-radius:4px; overflow:hidden;"><iframe style="width:100%; height:100%; border:0;" src="https://maps.google.com/maps?q=Prime+Dental+%26+Aesthetic+Clinic+Mangalore+Bejai&t=h&z=15&ie=UTF8&iwloc=B&output=embed"></iframe></div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-label reveal" style="justify-content:center;"><div class="section-label-line"></div><span class="section-label-text">Patient Stories</span></div>
+  <h2 class="section-title reveal" style="text-align:center; margin-bottom:50px;">Heartfelt <em>Reviews</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal"><p class="testimonial-text">"I had a wonderful experience at the clinic when I took my son for a consultation. The environment is so calming for children, and the expertise shown in diagnosing the issue was reassuring."</p><div class="testimonial-name">— Sunaina Sadiya</div></div>
+    <div class="testimonial-card reveal"><p class="testimonial-text">"My mother recently had her dental fillings done by Dr. Rashmitha Rathnakar, and we had a very good experience. The doctor was extremely professional, gentle, and took the time to explain every step."</p><div class="testimonial-name">— Ehtesham Khan</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="section-label"><div class="section-label-line"></div><span class="section-label-text">Get in Touch</span></div>
+      <h2 class="section-title" style="color:var(--cream); margin-bottom:30px;">Experience <em>Modern Dentistry</em></h2>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div><div style="font-size:13px; opacity:0.9;">Ground Floor, Sagar Pulamar Residency, Bejai Church Rd, Bejai, Mangaluru, Karnataka 575004</div></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-phone"></i></div><div><div style="font-size:15px; opacity:0.9;">099452 98336</div></div></div>
+    </div>
+    <div class="reveal" style="background:rgba(255,255,255,0.05); padding:30px; border:1px solid rgba(255,255,255,0.1);">
+      <form id="bookingForm">
+        <div class="form-group"><input type="text" id="name" placeholder="Full Name" required></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+            <div class="form-group"><input type="date" id="date" required></div>
+            <div class="form-group"><input type="tel" id="phone" placeholder="Phone" required></div>
+        </div>
+        <div class="form-group">
+            <select id="service" required>
+                <option value="" disabled selected>Select a Service</option>
+                <option>Smile Rehab & Veneers</option>
+                <option>Digital Implants</option>
+                <option>Single Visit Root Canal</option>
+                <option>Invisalign & Orthodontics</option>
+                <option>Pediatric Care</option>
+            </select>
+        </div>
+        <button type="button" onclick="sendWhatsApp()" class="form-submit">Book My Slot →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="https://ik.imagekit.io/bg67m7hde/unnamed-removebg-preview.png" alt="Prime Dental" class="footer-logo">
+  <div style="letter-spacing:2px; font-size:12px;">DR. RASHMITHA RATHNAKAR RAJ</div>
+  <div style="margin-top:30px; font-size:11px; opacity:0.5;">© 2025 Prime Dental & Aesthetic Clinic. Tufts Boston Standards. All rights reserved. Powered by LuMe Studios</div>
+</footer>
+
+<script>
+  window.addEventListener('load', () => {
+    document.getElementById('loader').style.opacity = '0';
+    setTimeout(() => { document.getElementById('loader').style.display = 'none'; startCounters(); }, 800);
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+  navLinks.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { navLinks.classList.remove('active'); }); });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function startCounters() {
+    document.querySelectorAll('.stat-num').forEach(stat => {
+      const target = +stat.getAttribute('data-target');
+      let count = 0;
+      const update = () => {
+        count += target / 50;
+        if (count < target) { stat.innerHTML = Math.ceil(count) + '<span>+</span>'; setTimeout(update, 30); }
+        else { stat.innerHTML = target + '<span>+</span>'; }
+      };
+      update();
+    });
+  }
+
+  window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+
+  function sendWhatsApp() {
+      const name = document.getElementById('name').value;
+      const date = document.getElementById('date').value;
+      const service = document.getElementById('service').value;
+      const phone = document.getElementById('phone').value;
+      if(!name || !date || !service || !phone) { alert("Fill all fields"); return; }
+      const msg = `Hello Prime Dental,%0A*Appointment Request*%0AName: ${name}%0ADate: ${date}%0AService: ${service}%0APhone: ${phone}`;
+      window.open(`https://wa.me/919945298336?text=${msg}`, '_blank');
+  }
+
+  // Cursor logic for PC only
+  if (window.innerWidth > 1024) {
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0, my=0, rx=0, ry=0;
+    document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+    function anim() { rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(anim); }
+    anim();
+  }
+</script>
+</body>
+</html>
